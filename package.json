@@ -1,10 +1,12 @@
+
 {
   "name": "railease",
   "version": "1.0.0",
   "description": "RailEase - Railway Ticket Booking System (College DBMS Project)",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
   },
   "keywords": [
     "railway",
@@ -20,8 +22,4 @@
     "express": "^4.19.2",
     "mysql2": "^3.11.0"
   }
-}
-"scripts": {
-  "start": "node backend/server.js",
-  "dev": "node backend/server.js"
 }
