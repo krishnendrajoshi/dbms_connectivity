@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation – RailEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">RAIL</span>
+                <span>Railway Reservation System</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Book Tickets</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                </ul>
+            </nav>
+            
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-header no-print" style="max-width: 760px; margin: 0 auto 20px;">
+                <h2>Booking Confirmation</h2>
+                <p>Your railway ticket has been confirmed. Keep your PNR number for future reference.</p>
+            </div>
+
+            <div id="confirmation-error" class="alert alert-error hidden" style="max-width: 760px; margin: 0 auto 20px;"></div>
+
+            <div id="ticket-card" class="card ticket-card hidden">
+                <div class="ticket-header">
+                    <div>
+                        <div class="ticket-pnr-label">PNR Number</div>
+                        <div class="ticket-pnr-value" id="ticket-pnr"></div>
+                    </div>
+                    <span id="ticket-status" class="status-badge"></span>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="ticket-route-banner">
+                        <div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted);" id="ticket-train-number"></div>
+                            <div style="font-size: 1.15rem; font-weight: 700;" id="ticket-train-name"></div>
+                        </div>
+                        <div style="font-size: 1.05rem; font-weight: 600;" id="ticket-route"></div>
+                    </div>
+
+                    <div class="ticket-details-grid">
+                        <div class="detail-item">
+                            <label>Passenger Name</label>
+                            <span id="ticket-passenger-name"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Age &amp; Gender</label>
+                            <span id="ticket-age-gender"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Seat Number</label>
+                            <span id="ticket-seat"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Journey Date</label>
+                            <span id="ticket-date"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Departure &ndash; Arrival</label>
+                            <span id="ticket-timings"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Ticket Fare</label>
+                            <span id="ticket-fare"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-actions">
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" id="print-ticket-btn" class="btn btn-primary">Print Ticket</button>
+                        <a id="manage-booking-link" href="bookings.html" class="btn btn-secondary">View in My Bookings</a>
+                    </div>
+                    <a href="index.html" class="btn btn-cyan">Book Another Ticket</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            RailEase &ndash; Railway Ticket Booking System &bull; College DBMS Project
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const pnr = (params.get('pnr') || '').trim().toUpperCase();
+            const errorEl = document.getElementById('confirmation-error');
+            const cardEl = document.getElementById('ticket-card');
+
+            if (!pnr) {
+                RailEase.showAlert(errorEl, 'No PNR number provided. Please search your booking in My Bookings.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/tickets/${encodeURIComponent(pnr)}`);
+                const data = await res.json();
+
+                if (!res.ok) {
+                    RailEase.showAlert(errorEl, data.error || 'Could not load ticket details.');
+                    return;
+                }
+
+                const t = data.ticket;
+                document.getElementById('ticket-pnr').textContent = t.pnr;
+                const statusEl = document.getElementById('ticket-status');
+                statusEl.textContent = t.booking_status;
+                statusEl.className = `status-badge ${t.booking_status === 'CONFIRMED' ? 'status-confirmed' : 'status-cancelled'}`;
+
+                document.getElementById('ticket-train-number').textContent = `Train #${t.train.train_number}`;
+                document.getElementById('ticket-train-name').textContent = t.train.train_name;
+                document.getElementById('ticket-route').textContent = `${t.train.source} \u2192 ${t.train.destination}`;
+                document.getElementById('ticket-passenger-name').textContent = t.passenger.name;
+                document.getElementById('ticket-age-gender').textContent = `${t.passenger.age} yrs, ${t.passenger.gender}`;
+                document.getElementById('ticket-seat').textContent = t.seat_number;
+                document.getElementById('ticket-date').textContent = RailEase.formatDate(t.journey_date);
+                document.getElementById('ticket-timings').textContent = `${RailEase.formatTime(t.train.departure_time)} - ${RailEase.formatTime(t.train.arrival_time)}`;
+                document.getElementById('ticket-fare').textContent = RailEase.formatCurrency(t.train.fare);
+                document.getElementById('manage-booking-link').href = `bookings.html?pnr=${encodeURIComponent(t.pnr)}`;
+
+                cardEl.classList.remove('hidden');
+            } catch (err) {
+                RailEase.showAlert(errorEl, 'Unable to connect to the server. Please make sure the backend is running.');
+            }
+
+            document.getElementById('print-ticket-btn').addEventListener('click', () => {
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>

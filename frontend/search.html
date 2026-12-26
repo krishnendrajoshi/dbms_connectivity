@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Trains – RailEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+               
+                <span>Railway Reservation System</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html" class="active">Book Tickets</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-header">
+                <h2>Search Available Trains</h2>
+                <p>Select your source, destination, and journey date to view available trains.</p>
+            </div>
+
+            <div class="card compact-search">
+                <div id="search-error" class="alert alert-error hidden"></div>
+                <form id="results-search-form" class="search-grid">
+                    <div class="form-group">
+                        <label for="from-station">From Station</label>
+                        <input type="text" id="from-station" class="form-control" list="station-list" placeholder="e.g. Bengaluru" required autocomplete="off">
+                    </div>
+
+                    <button type="button" id="swap-stations" class="swap-btn" title="Swap stations" aria-label="Swap source and destination stations">&#8646;</button>
+
+                    <div class="form-group">
+                        <label for="to-station">Destination Station</label>
+                        <input type="text" id="to-station" class="form-control" list="station-list" placeholder="e.g. Mysuru" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="journey-date">Journey Date</label>
+                        <input type="date" id="journey-date" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Search Trains</button>
+                </form>
+                <datalist id="station-list"></datalist>
+            </div>
+
+            <div id="results-meta" class="results-meta hidden">
+                <h3 id="results-heading"></h3>
+                <span id="results-count" style="color: var(--text-muted); font-size: 0.92rem;"></span>
+            </div>
+
+            <div id="results-container" class="train-list"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            RailEase &ndash; Railway Ticket Booking System &bull; College DBMS Project
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

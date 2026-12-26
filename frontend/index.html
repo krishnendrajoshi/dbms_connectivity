@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Ticket Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+             
+                <span>Railway Reservation System</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="search.html">Book Tickets</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+               
+                <p>Search trains between stations, check live seat availability, and book your railway ticket in seconds with instant PNR generation.</p>
+            </div>
+
+            <div class="card search-card">
+                <div id="home-error" class="alert alert-error hidden"></div>
+                <form id="home-search-form" class="search-grid">
+                    <div class="form-group">
+                        <label for="from-station">From Station</label>
+                        <input type="text" id="from-station" class="form-control" list="station-list" placeholder="e.g. Bengaluru" required autocomplete="off">
+                    </div>
+
+                    <button type="button" id="swap-stations" class="swap-btn" title="Swap stations" aria-label="Swap source and destination stations">&#8646;</button>
+
+                    <div class="form-group">
+                        <label for="to-station">Destination Station</label>
+                        <input type="text" id="to-station" class="form-control" list="station-list" placeholder="e.g. Mysuru" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="journey-date">Journey Date</label>
+                        <input type="date" id="journey-date" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Search Trains</button>
+                </form>
+                <datalist id="station-list"></datalist>
+            </div>
+
+            <div class="popular-routes">
+                <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">Popular Routes:</span>
+                <div class="route-chips">
+                    <button type="button" class="route-chip" data-from="Bengaluru" data-to="Mysuru">Bengaluru &rarr; Mysuru</button>
+                    <button type="button" class="route-chip" data-from="Bengaluru" data-to="Chennai">Bengaluru &rarr; Chennai</button>
+                    <button type="button" class="route-chip" data-from="Bengaluru" data-to="Hyderabad">Bengaluru &rarr; Hyderabad</button>
+                    <button type="button" class="route-chip" data-from="Pune" data-to="Mumbai">Pune &rarr; Mumbai</button>
+                    <button type="button" class="route-chip" data-from="Mumbai" data-to="New Delhi">Mumbai &rarr; New Delhi</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+        
+
+    <footer class="footer">
+        <div class="container">
+             Railway Ticket Booking System 
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

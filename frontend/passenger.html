@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Details – RailEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+               
+                <span>Railway Reservation System</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html" class="active">Book Tickets</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-header">
+                <h2>Passenger Details</h2>
+                <p>Review your selected train and enter passenger information to confirm your ticket.</p>
+            </div>
+
+            <div id="page-error" class="alert alert-error hidden"></div>
+
+            <div id="booking-layout" class="booking-layout hidden">
+                <div class="card summary-card">
+                    <h3 style="margin-bottom: 14px; font-size: 1.1rem;">Selected Train Summary</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">Train</span>
+                        <span class="summary-value" id="summary-train"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Route</span>
+                        <span class="summary-value" id="summary-route"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Journey Date</span>
+                        <span class="summary-value" id="summary-date"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Departure &ndash; Arrival</span>
+                        <span class="summary-value" id="summary-timings"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Available Seats</span>
+                        <span class="summary-value" id="summary-seats"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Ticket Fare</span>
+                        <span class="summary-value" id="summary-fare"></span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Passenger Information</h3>
+                    <div id="form-error" class="alert alert-error hidden"></div>
+
+                    <form id="passenger-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="passenger-name">Full Name</label>
+                                <input type="text" id="passenger-name" class="form-control" placeholder="Enter full name" required maxlength="100">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="passenger-age">Age</label>
+                                <input type="number" id="passenger-age" class="form-control" placeholder="1 - 120" min="1" max="120" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="passenger-gender">Gender</label>
+                                <select id="passenger-gender" class="form-control" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="passenger-phone">Phone Number</label>
+                                <input type="tel" id="passenger-phone" class="form-control" placeholder="10-digit mobile number" required maxlength="15">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="confirm-booking-btn" class="btn btn-primary">Confirm Booking</button>
+                            <a id="back-to-search" href="search.html" class="btn btn-secondary">Back to Results</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            RailEase &ndash; Railway Ticket Booking System &bull; College DBMS Project
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

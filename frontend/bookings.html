@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings – RailEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+            
+                <span>Railway Reservation System</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Book Tickets</a></li>
+                    <li><a href="bookings.html" class="active">My Bookings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-header" style="max-width: 760px; margin: 0 auto 20px;">
+                <h2>My Bookings</h2>
+                <p>Enter your PNR number to view ticket details or cancel an active booking.</p>
+            </div>
+
+            <div class="card pnr-search-card">
+                <form id="pnr-search-form" class="pnr-search-form">
+                    <div class="form-group">
+                        <label for="pnr-input">PNR Number</label>
+                        <input type="text" id="pnr-input" class="form-control" placeholder="e.g. RL12345678" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search Booking</button>
+                </form>
+            </div>
+
+            <div id="booking-feedback" class="alert hidden" style="max-width: 760px; margin: 0 auto 20px;"></div>
+
+            <div id="booking-result-card" class="card ticket-card hidden">
+                <div class="ticket-header">
+                    <div>
+                        <div class="ticket-pnr-label">PNR Number</div>
+                        <div class="ticket-pnr-value" id="bk-pnr"></div>
+                    </div>
+                    <span id="bk-status" class="status-badge"></span>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="ticket-route-banner">
+                        <div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted);" id="bk-train-number"></div>
+                            <div style="font-size: 1.15rem; font-weight: 700;" id="bk-train-name"></div>
+                        </div>
+                        <div style="font-size: 1.05rem; font-weight: 600;" id="bk-route"></div>
+                    </div>
+
+                    <div class="ticket-details-grid">
+                        <div class="detail-item">
+                            <label>Passenger Name</label>
+                            <span id="bk-passenger-name"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Age &amp; Gender</label>
+                            <span id="bk-age-gender"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Phone Number</label>
+                            <span id="bk-phone"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Journey Date</label>
+                            <span id="bk-date"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Seat Number</label>
+                            <span id="bk-seat"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Departure &ndash; Arrival</label>
+                            <span id="bk-timings"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-actions">
+                    <div id="cancel-controls">
+                        <button type="button" id="cancel-ticket-btn" class="btn btn-primary">Cancel Ticket</button>
+                        <div id="cancel-confirm-box" class="hidden" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="font-size: 0.9rem; font-weight: 600; color: var(--danger-text);">Confirm cancellation?</span>
+                            <button type="button" id="confirm-cancel-btn" class="btn btn-primary">Yes, Cancel Ticket</button>
+                            <button type="button" id="abort-cancel-btn" class="btn btn-secondary">Keep Ticket</button>
+                        </div>
+                    </div>
+                    <button type="button" id="print-booking-btn" class="btn btn-secondary">Print Ticket</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            RailEase &ndash; Railway Ticket Booking System &bull; College DBMS Project
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>
